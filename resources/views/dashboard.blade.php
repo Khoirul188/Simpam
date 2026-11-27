@@ -81,6 +81,17 @@
 
     @media (max-width: 1180px) { .dx-grid { grid-template-columns: 1fr; } .dx-side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .dx-side > * + * { margin-top: 0; } }
     @media (max-width: 900px) { .dx-cards4 { grid-template-columns: 1fr 1fr; } .dx-grid2, .dx-grid3, .dx-side { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+        .dx-card { padding: 14px; }
+        .dx-head { flex-wrap: wrap; gap: 10px; }
+        .dx-stat .num { font-size: 26px; }
+        .dx-stat .bot { flex-wrap: wrap; }
+        .dx-donut { flex-direction: column; align-items: stretch; }
+        .dx-donut svg { align-self: center; }
+        .dx-tools { flex-wrap: wrap; width: 100%; }
+        .dx-tools .s { flex: 1 1 100%; width: auto; }
+        .dx-tools select { flex: 1 1 0; min-width: 0; }
+    }
 </style>
 @endpush
 

@@ -11,11 +11,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <style>
         :root { --lime: #c8f169; --lime-dark: #9bd12a; --ink: #0a0a0a; --muted: #8b8b85; --line: #efefeb; --bg: #f3f3f1; }
-        body { font-family: 'Figtree', system-ui, 'Segoe UI', Roboto, sans-serif; background: #e4e4e1; color: #161616; font-size: 14px; }
+                html, body { height: 100%; }
+        body { font-family: 'Figtree', system-ui, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: #161616; font-size: 14px; overflow: hidden; }
 
-        /* Bingkai dan sidebar */
-        .app-frame { display: flex; max-width: 1380px; margin: 24px auto; border-radius: 22px; overflow: hidden; background: var(--bg); box-shadow: 0 24px 70px rgba(0, 0, 0, .14); }
-        .side { width: 224px; flex-shrink: 0; background: var(--ink); padding: 22px 14px; }
+        /* Kerangka penuh layar: sidebar dan konten punya scroll sendiri */
+        .app-frame { display: flex; height: 100vh; height: 100dvh; background: var(--bg); }
+        .side { width: 240px; flex-shrink: 0; height: 100%; overflow-y: auto; background: var(--ink); padding: 22px 14px; }
         .brand { display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 700; font-size: 18px; margin: 0 8px 22px; }
         .brand svg { width: 28px; height: 28px; }
         .nav-title { font-size: 11px; letter-spacing: .09em; text-transform: uppercase; color: #6c6c67; margin: 20px 10px 8px; }
@@ -24,13 +25,16 @@
         .side-link:hover { background: #1a1a1a; color: #fff; }
         .side-link.active { background: #262626; color: #fff; }
         .side-link i { font-size: 17px; }
+        .side-overlay { display: none; position: fixed; inset: 0; z-index: 1030; background: rgba(0, 0, 0, .45); }
 
-        /* Topbar */
-        .main { flex: 1; min-width: 0; padding: 22px 24px 26px; }
-        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+        /* Konten + topbar yang menempel di atas */
+        .main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; padding: 0 28px 28px; }
+        .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 20px 0 14px; background: var(--bg); }
         .topbar h1 { margin: 0; font-size: 27px; font-weight: 600; }
-        .search-box { display: flex; align-items: center; gap: 10px; width: 340px; max-width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; background: #fff; color: #9a9a94; }
+        .menu-btn { display: none; width: 46px; height: 46px; border: 0; border-radius: 12px; background: #fff; font-size: 24px; align-items: center; justify-content: center; }
+        .search-box { margin-left: auto; display: flex; align-items: center; gap: 10px; width: 340px; max-width: 100%; height: 46px; padding: 0 14px; border-radius: 12px; background: #fff; color: #9a9a94; }
         .search-box input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; color: #161616; min-width: 0; }
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
         .user-chip { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 14px; padding: 6px 12px 6px 6px; }
         .avatar { width: 36px; height: 36px; border-radius: 10px; background: var(--lime); color: var(--ink); display: flex; align-items: center; justify-content: center; font-weight: 700; flex-shrink: 0; }
         .bell { position: relative; width: 46px; height: 46px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; color: #444; font-size: 19px; text-decoration: none; }
@@ -54,7 +58,18 @@
         .badge.bg-secondary { background: #ececE8 !important; color: #55554f; }
         .badge.bg-dark { background: #1a1a1a !important; color: #fff; }
 
-        @media (max-width: 900px) { .app-frame { flex-direction: column; margin: 0; border-radius: 0; } .side { width: 100%; } }
+        @media (max-width: 991px) {
+            .side { position: fixed; z-index: 1040; top: 0; left: 0; bottom: 0; width: 256px; transform: translateX(-100%); transition: transform .25s ease; }
+            body.menu-open .side { transform: none; }
+            body.menu-open .side-overlay { display: block; }
+            .menu-btn { display: inline-flex; }
+            .main { padding: 0 16px 20px; }
+            .topbar h1 { font-size: 22px; }
+            .topbar-right { margin-left: auto; }
+            .search-box { order: 5; flex: 1 1 100%; width: 100%; margin-left: 0; }
+            .user-chip .lh-sm { display: none; }
+            .user-chip { padding: 6px; }
+        }
     </style>
     @stack('styles')
 </head>
@@ -109,14 +124,16 @@
     </aside>
 
     <section class="main">
-        <header class="topbar">
+            <header class="topbar">
+            <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu"><i class="bi bi-list"></i></button>
             <h1>@yield('title')</h1>
 
-            <div class="d-flex align-items-center gap-3 flex-wrap">
-                <form class="search-box" method="GET" action="{{ Route::has('mesin.index') ? route('mesin.index') : '#' }}">
-                    <i class="bi bi-search"></i>
-                    <input type="text" name="q" placeholder="Cari mesin (kode atau nama)...">
-                </form>
+            <form class="search-box" method="GET" action="{{ Route::has('mesin.index') ? route('mesin.index') : '#' }}">
+                <i class="bi bi-search"></i>
+                <input type="text" name="q" placeholder="Cari mesin (kode atau nama)...">
+            </form>
+
+            <div class="topbar-right">
                 <div class="user-chip">
                     <div class="avatar">{{ strtoupper(substr($user->name, 0, 1)) }}</div>
                     <div class="lh-sm">
@@ -151,6 +168,10 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.getElementById('menuBtn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
+    document.getElementById('overlay').addEventListener('click', () => document.body.classList.remove('menu-open'));
+</script>
 @stack('scripts')
 </body>
 </html>
