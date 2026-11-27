@@ -8,6 +8,7 @@ use App\Http\Controllers\TeknisiController;
 use App\Http\Controllers\JadwalPerawatanController;
 use App\Http\Controllers\LaporanKerusakanController;
 use App\Http\Controllers\RiwayatPerbaikanController;
+use App\Http\Controllers\DashboardController;
 
 Route::redirect('/', '/dashboard');
 
@@ -19,7 +20,7 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Route modul ditambahkan di sini pada tahap 5 sampai 9.
     Route::resource('kategori', KategoriController::class);
