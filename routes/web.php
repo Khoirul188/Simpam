@@ -6,6 +6,7 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\TeknisiController;
 use App\Http\Controllers\JadwalPerawatanController;
+use App\Http\Controllers\LaporanKerusakanController;
 
 Route::redirect('/', '/dashboard');
 
@@ -27,4 +28,6 @@ Route::middleware('auth')->group(function () {
         ->name('jadwal-perawatan.status');
     Route::resource('jadwal-perawatan', JadwalPerawatanController::class)
         ->parameters(['jadwal-perawatan' => 'jadwal']);
+    Route::resource('laporan-kerusakan', LaporanKerusakanController::class)
+        ->parameters(['laporan-kerusakan' => 'laporan']);
 });
