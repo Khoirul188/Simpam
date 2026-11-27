@@ -16,6 +16,14 @@ class Mesin extends Model
     ];
 
     protected $casts = ['tanggal_operasional' => 'date'];
+    public static function kodeBerikutnya(): string
+    {
+        $terakhir = static::pluck('kode_mesin')
+            ->map(fn ($k) => (int) substr($k, 1))
+            ->max() ?? 0;
+
+        return 'M' . str_pad($terakhir + 1, 3, '0', STR_PAD_LEFT);
+    }
 
     public function kategori(): BelongsTo
     {

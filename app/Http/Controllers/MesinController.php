@@ -39,7 +39,7 @@ class MesinController extends Controller implements HasMiddleware
 
     public function store(Request $request)
     {
-        Mesin::create($this->validated($request));
+        Mesin::create($this->validated($request) + ['kode_mesin' => Mesin::kodeBerikutnya()]);
 
         return redirect()->route('mesin.index')->with('success', 'Mesin berhasil ditambahkan.');
     }
@@ -91,7 +91,6 @@ class MesinController extends Controller implements HasMiddleware
     {
         return $request->validate([
             'kategori_id' => ['required', 'exists:kategoris,id'],
-            'kode_mesin' => ['required', 'string', 'max:30', Rule::unique('mesins', 'kode_mesin')->ignore($mesin)],
             'nama_mesin' => ['required', 'string', 'max:100'],
             'merk' => ['nullable', 'string', 'max:100'],
             'model' => ['nullable', 'string', 'max:100'],

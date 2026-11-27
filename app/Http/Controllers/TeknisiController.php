@@ -33,12 +33,12 @@ class TeknisiController extends Controller implements HasMiddleware
     {
         return view('teknisis.form', $this->formData(new Teknisi()));
     }
-
+    
     public function store(Request $request)
     {
-        Teknisi::create($this->validated($request));
+        Teknisi::create($this->validated($request) + ['nip' => Teknisi::nipBerikutnya()]);
 
-        return redirect()->route('teknisi.index')->with('success', 'Data teknisi berhasil ditambahkan.');
+        return redirect()->route('teknisi.index')->with('success', 'Teknisi berhasil ditambahkan.');
     }
 
     public function show(Teknisi $teknisi)
@@ -101,7 +101,6 @@ class TeknisiController extends Controller implements HasMiddleware
                 Rule::exists('users', 'id')->where('role', 'teknisi'),
                 Rule::unique('teknisis', 'user_id')->ignore($teknisi),
             ],
-            'nip' => ['required', 'string', 'max:30', Rule::unique('teknisis', 'nip')->ignore($teknisi)],
             'nama_teknisi' => ['required', 'string', 'max:100'],
             'no_hp' => ['nullable', 'string', 'max:20'],
             'alamat' => ['nullable', 'string'],

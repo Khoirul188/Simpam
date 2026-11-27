@@ -11,7 +11,12 @@
             <div class="row">
                 <div class="col-md-6">
                     <x-select name="kategori_id" label="Kategori" :options="$kategoris" :value="$mesin->kategori_id" :required="true" />
-                    <x-field name="kode_mesin" label="Kode mesin" :value="$mesin->kode_mesin" :required="true" />
+                    <div class="mb-3">
+                        <label class="form-label">Kode mesin</label>
+                        <input type="text" class="form-control" disabled
+                            value="{{ $mesin->exists ? $mesin->kode_mesin : \App\Models\Mesin::kodeBerikutnya() }}">
+                        <div class="form-text">Dibuat otomatis.</div>
+                    </div>
                     <x-field name="nama_mesin" label="Nama mesin" :value="$mesin->nama_mesin" :required="true" />
                     <x-field name="merk" label="Merk" :value="$mesin->merk" />
                 </div>

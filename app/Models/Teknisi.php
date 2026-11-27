@@ -11,6 +11,14 @@ class Teknisi extends Model
     protected $table = 'teknisis';
 
     protected $fillable = ['user_id', 'nip', 'nama_teknisi', 'no_hp', 'alamat', 'spesialisasi'];
+    public static function nipBerikutnya(): string
+    {
+        $terakhir = static::pluck('nip')
+            ->map(fn ($k) => (int) substr($k, 2))
+            ->max() ?? 0;
+
+        return 'TK' . str_pad($terakhir + 1, 3, '0', STR_PAD_LEFT);
+    }
 
     public function user(): BelongsTo
     {

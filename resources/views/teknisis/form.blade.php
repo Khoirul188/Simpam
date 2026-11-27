@@ -10,7 +10,12 @@
 
             <div class="row">
                 <div class="col-md-6">
-                    <x-field name="nip" label="NIP" :value="$teknisi->nip" :required="true" />
+                    <div class="mb-3">
+                        <label class="form-label">NIP</label>
+                        <input type="text" class="form-control" disabled
+                            value="{{ $teknisi->exists ? $teknisi->nip : \App\Models\Teknisi::nipBerikutnya() }}">
+                        <div class="form-text">Dibuat otomatis.</div>
+                    </div>
                     <x-field name="nama_teknisi" label="Nama teknisi" :value="$teknisi->nama_teknisi" :required="true" />
                     <x-field name="no_hp" label="No. HP" :value="$teknisi->no_hp" />
                 </div>
