@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\MesinController;
 use App\Http\Controllers\TeknisiController;
+use App\Http\Controllers\JadwalPerawatanController;
 
 Route::redirect('/', '/dashboard');
 
@@ -22,4 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::resource('kategori', KategoriController::class);
     Route::resource('mesin', MesinController::class);
     Route::resource('teknisi', TeknisiController::class);
+    Route::patch('jadwal-perawatan/{jadwal}/status', [JadwalPerawatanController::class, 'updateStatus'])
+        ->name('jadwal-perawatan.status');
+    Route::resource('jadwal-perawatan', JadwalPerawatanController::class)
+        ->parameters(['jadwal-perawatan' => 'jadwal']);
 });
