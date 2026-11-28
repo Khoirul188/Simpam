@@ -9,6 +9,7 @@ use App\Http\Controllers\JadwalPerawatanController;
 use App\Http\Controllers\LaporanKerusakanController;
 use App\Http\Controllers\RiwayatPerbaikanController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
 
 Route::redirect('/', '/dashboard');
 
@@ -34,4 +35,6 @@ Route::middleware('auth')->group(function () {
         ->parameters(['laporan-kerusakan' => 'laporan']);
     Route::resource('riwayat-perbaikan', RiwayatPerbaikanController::class)
         ->parameters(['riwayat-perbaikan' => 'riwayat']);
+    Route::resource('pengguna', UserController::class)->except('show')
+        ->parameters(['pengguna' => 'pengguna']);
 });
