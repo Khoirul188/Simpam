@@ -59,8 +59,8 @@
         .badge.bg-dark { background: #1a1a1a !important; color: #fff; }
 
         @media (max-width: 991px) {
-            .card:has(.table) { overflow-x: auto; }
-            .card .table { min-width: 640px; }
+            .topbar h1 { flex: 1 1 0; min-width: 0; font-size: 22px; line-height: 1.2; }
+            .topbar-right { margin-left: 0; flex-shrink: 0; }
             .side { position: fixed; z-index: 1040; top: 0; left: 0; bottom: 0; width: 256px; transform: translateX(-100%); transition: transform .25s ease; }
             body.menu-open .side { transform: none; }
             body.menu-open .side-overlay { display: block; }
@@ -71,6 +71,38 @@
             .search-box { order: 5; flex: 1 1 100%; width: 100%; margin-left: 0; }
             .user-chip .lh-sm { display: none; }
             .user-chip { padding: 6px; }
+        }
+                .btn { white-space: nowrap; }
+
+        /* Tablet: tabel boleh digeser ke samping */
+        @media (min-width: 768px) and (max-width: 991px) {
+            .card:has(.table) { overflow-x: auto; }
+            .card .table { min-width: 640px; }
+        }
+
+        /* HP: setiap baris tabel menjadi satu kartu */
+        @media (max-width: 767px) {
+            .card .table.tabel-kartu, .card .table.tabel-kartu tbody,
+            .card .table.tabel-kartu tr, .card .table.tabel-kartu td { display: block; width: 100%; }
+            .card .table.tabel-kartu thead { display: none; }
+            .card .table.tabel-kartu tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+            .card .table.tabel-kartu > tbody > tr > td {
+                display: flex; justify-content: space-between; align-items: center; gap: 14px;
+                padding: 5px 0; border: 0; box-shadow: none; background: transparent; text-align: right;
+            }
+            .card .table.tabel-kartu td::before { content: attr(data-label); flex-shrink: 0; color: var(--muted); font-size: 12.5px; text-align: left; }
+            .card .table.tabel-kartu td[colspan] { display: block; text-align: center; }
+            .card .table.tabel-kartu td[data-label="Aksi"] { justify-content: flex-start; flex-wrap: wrap; gap: 6px; padding-top: 10px; }
+            .card .table.tabel-kartu td[data-label="Aksi"]::before { display: none; }
+        }
+
+        /* HP kecil: topbar dipadatkan supaya satu baris */
+        @media (max-width: 575px) {
+            .topbar { gap: 8px; }
+            .topbar h1 { font-size: 20px; }
+            .menu-btn, .bell { width: 42px; height: 42px; }
+            .topbar-right { gap: 8px; }
+            .user-chip { padding: 0; background: transparent; }
         }
     </style>
     @stack('styles')
@@ -98,6 +130,7 @@
 @endphp
 
 <div class="app-frame">
+    <div class="side-overlay" id="overlay"></div>
     <aside class="side">
         <div class="brand">
             <svg viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="#c8f169"/><path d="M12 8l5 3-5 3-5-3z" fill="#0a0a0a"/></svg>
@@ -173,6 +206,16 @@
 <script>
     document.getElementById('menuBtn').addEventListener('click', () => document.body.classList.toggle('menu-open'));
     document.getElementById('overlay').addEventListener('click', () => document.body.classList.remove('menu-open'));
+
+    /* Tabel modul: beri label tiap sel dari judul kolom, dipakai tampilan kartu di HP */
+    document.querySelectorAll('.card .table').forEach(t => {
+        const judul = [...t.querySelectorAll('thead th')].map(th => th.textContent.trim());
+        if (!judul.length) return;
+        t.classList.add('tabel-kartu');
+        t.querySelectorAll('tbody tr').forEach(tr => [...tr.children].forEach((td, i) => {
+            if (judul[i] !== undefined) td.dataset.label = judul[i];
+        }));
+    });
 </script>
 @stack('scripts')
 </body>
