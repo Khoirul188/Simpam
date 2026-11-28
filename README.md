@@ -1,59 +1,75 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIMPAM — Sistem Informasi Pemeliharaan Mesin Pabrik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web untuk mengelola data mesin, jadwal perawatan, laporan kerusakan, dan riwayat perbaikan di pabrik.
+Tugas UAS Pemrograman Web (Laravel), Sistem Informasi, Universitas Muria Kudus.
 
-## About Laravel
+- Nama: (isi nama lengkap)
+- NIM: (isi NIM)
+- Kelas: (isi kelas)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Dua peran: **admin** (kelola semua data) dan **teknisi** (mengerjakan jadwal dan perbaikan miliknya).
+- CRUD lengkap: Kategori Mesin, Mesin, Teknisi, Jadwal Perawatan, Laporan Kerusakan, Riwayat Perbaikan, Pengguna.
+- Kode mesin (`M001`, ...) dan NIP teknisi (`TK001`, ...) dibuat otomatis.
+- Aturan bisnis otomatis: laporan kerusakan mengubah mesin menjadi *rusak*; perbaikan *berhasil* menyelesaikan laporan dan memulihkan mesin; jadwal *proses* mengubah mesin menjadi *perawatan*.
+- Dashboard: ringkasan kondisi mesin, grafik biaya perbaikan, status laporan, jadwal mendatang, tabel mesin.
+- Penghapusan dilindungi (RESTRICT): data yang masih dipakai tidak bisa dihapus.
+- Tampilan responsif (desktop, tablet, HP).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Teknologi
 
-## Learning Laravel
+Laravel 12, PHP 8.2+, MySQL, Blade, Bootstrap 5, Bootstrap Icons.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## Struktur database (7 tabel)
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Tabel | Isi |
+|---|---|
+| users | Akun login (admin / teknisi) |
+| kategoris | Kategori mesin |
+| mesins | Data mesin (relasi ke kategoris) |
+| teknisis | Profil teknisi (relasi opsional ke users) |
+| jadwal_perawatans | Jadwal perawatan (mesin, teknisi, pembuat) |
+| laporan_kerusakans | Laporan kerusakan (mesin, pelapor, teknisi) |
+| riwayat_perbaikans | Catatan perbaikan (satu per laporan) |
 
-## Laravel Sponsors
+## Cara menjalankan
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Kebutuhan: PHP 8.2+, Composer, MySQL (misalnya XAMPP).
 
-### Premium Partners
+1. Ekstrak proyek, buka terminal di folder `simpam`.
+2. Pasang dependensi:
+   ```
+   composer install
+   ```
+3. Salin pengaturan lingkungan dan buat kunci aplikasi:
+   ```
+   copy .env.example .env
+   php artisan key:generate
+   ```
+4. Siapkan database, **pilih salah satu**:
+   - **Impor berkas SQL:** buka phpMyAdmin, menu *Impor*, pilih `database/db_simpam.sql`.
+   - **Lewat migrasi:** buat database kosong `db_simpam` di phpMyAdmin, lalu jalankan
+     ```
+     php artisan migrate --seed
+     ```
+5. Jalankan server:
+   ```
+   php artisan serve
+   ```
+   Buka http://127.0.0.1:8000
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Akun contoh
 
-## Contributing
+| Peran | Email | Password |
+|---|---|---|
+| Admin | admin@simpam.test | SimpamAdmin123! |
+| Teknisi | teknisi@simpam.test | SimpamTeknisi123! |
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Pengujian
 
-## Code of Conduct
+```
+php artisan test
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Menjalankan 20 tes otomatis (login, hak akses, kode otomatis, aturan bisnis, penghapusan, pengguna). Tes memakai database sementara, jadi data tidak berubah.
