@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="d-flex justify-content-between mb-3 flex-wrap gap-2">
-        <form method="GET" class="row g-2">
+        <form method="GET" class="row g-2" style="flex: 1 1 0; min-width: 0">
             <div class="col-auto"><input type="date" name="tanggal" value="{{ request('tanggal') }}" class="form-control"></div>
             <div class="col-auto">
                 <select name="mesin_id" class="form-select">
@@ -38,7 +38,7 @@
             </div>
         </form>
         @if (auth()->user()->isAdmin())
-            <a href="{{ route('jadwal-perawatan.create') }}" class="btn btn-primary">+ Tambah</a>
+            <a href="{{ route('jadwal-perawatan.create') }}" class="btn btn-primary ms-auto align-self-start text-nowrap">+ Tambah</a>
         @endif
     </div>
 
