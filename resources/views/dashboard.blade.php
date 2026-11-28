@@ -23,9 +23,10 @@
 
     .dx-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .dx-grid3 { display: grid; grid-template-columns: 5fr 7fr; gap: 14px; }
-    .dx-donut { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .dx-donut { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 12px; }
     .dx-donut svg { width: 130px; height: 130px; flex-shrink: 0; }
-    .dx-legend { flex: 1; min-width: 0; }
+    .dx-legend { flex: 1 1 210px; min-width: 0; }
+    .dx-lg b { flex-shrink: 0; }
     .dx-total { text-align: right; margin-bottom: 8px; }
     .dx-total small { display: block; color: var(--muted); font-size: 12px; }
     .dx-total b { font-size: 26px; font-weight: 600; }
@@ -79,8 +80,14 @@
     .dx-act p { margin: 0; font-size: 13px; line-height: 1.4; }
     .dx-act small { color: var(--muted); font-size: 12px; }
 
-    @media (max-width: 1180px) { .dx-grid { grid-template-columns: 1fr; } .dx-side { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .dx-side > * + * { margin-top: 0; } }
-    @media (max-width: 900px) { .dx-cards4 { grid-template-columns: 1fr 1fr; } .dx-grid2, .dx-grid3, .dx-side { grid-template-columns: 1fr; } }
+        /* kolom tidak boleh melebar karena isinya */
+    .dx-center, .dx-side, .dx-card { min-width: 0; }
+    .dx-cards4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .dx-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dx-grid3 { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+
+    @media (max-width: 1180px) { .dx-grid { grid-template-columns: minmax(0, 1fr); } .dx-side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .dx-side > * + * { margin-top: 0; } }
+    @media (max-width: 900px) { .dx-cards4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dx-grid2, .dx-grid3, .dx-side { grid-template-columns: minmax(0, 1fr); } }
     @media (max-width: 600px) {
         .dx-card { padding: 14px; }
         .dx-head { flex-wrap: wrap; gap: 10px; }
@@ -91,6 +98,7 @@
         .dx-tools { flex-wrap: wrap; width: 100%; }
         .dx-tools .s { flex: 1 1 100%; width: auto; }
         .dx-tools select { flex: 1 1 0; min-width: 0; }
+        .dx-table { min-width: 560px; }
     }
 </style>
 @endpush

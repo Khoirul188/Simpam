@@ -28,7 +28,7 @@
         .side-overlay { display: none; position: fixed; inset: 0; z-index: 1030; background: rgba(0, 0, 0, .45); }
 
         /* Konten + topbar yang menempel di atas */
-        .main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; padding: 0 28px 28px; }
+        .main { flex: 1; min-width: 0; height: 100%; overflow-y: auto; overflow-x: hidden; padding: 0 28px 28px; }
         .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 20px 0 14px; background: var(--bg); }
         .topbar h1 { margin: 0; font-size: 27px; font-weight: 600; }
         .menu-btn { display: none; width: 46px; height: 46px; border: 0; border-radius: 12px; background: #fff; font-size: 24px; align-items: center; justify-content: center; }
@@ -59,6 +59,8 @@
         .badge.bg-dark { background: #1a1a1a !important; color: #fff; }
 
         @media (max-width: 991px) {
+            .card:has(.table) { overflow-x: auto; }
+            .card .table { min-width: 640px; }
             .side { position: fixed; z-index: 1040; top: 0; left: 0; bottom: 0; width: 256px; transform: translateX(-100%); transition: transform .25s ease; }
             body.menu-open .side { transform: none; }
             body.menu-open .side-overlay { display: block; }
