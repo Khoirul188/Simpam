@@ -3,10 +3,6 @@
 Aplikasi web untuk mengelola data mesin, jadwal perawatan, laporan kerusakan, dan riwayat perbaikan di pabrik.
 Tugas UAS Pemrograman Web (Laravel), Sistem Informasi, Universitas Muria Kudus.
 
-- Nama: (isi nama lengkap)
-- NIM: (isi NIM)
-- Kelas: (isi kelas)
-
 ## Fitur
 
 - Dua peran: **admin** (kelola semua data) dan **teknisi** (mengerjakan jadwal dan perbaikan miliknya).
@@ -16,6 +12,35 @@ Tugas UAS Pemrograman Web (Laravel), Sistem Informasi, Universitas Muria Kudus.
 - Dashboard: ringkasan kondisi mesin, grafik biaya perbaikan, status laporan, jadwal mendatang, tabel mesin.
 - Penghapusan dilindungi (RESTRICT): data yang masih dipakai tidak bisa dihapus.
 - Tampilan responsif (desktop, tablet, HP).
+
+## Tampilan Aplikasi
+
+### Halaman Login
+![Halaman login](docs/screenshots/login.png)
+
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Kategori Mesin
+![Kategori mesin](docs/screenshots/kategori-mesin.png)
+
+### Data Mesin
+![Data mesin](docs/screenshots/data-mesin.png)
+
+### Data Teknisi
+![Data teknisi](docs/screenshots/data-teknisi.png)
+
+### Jadwal Perawatan
+![Jadwal perawatan](docs/screenshots/jadwal-perawatan.png)
+
+### Laporan Kerusakan
+![Laporan kerusakan](docs/screenshots/laporan-kerusakan.png)
+
+### Riwayat Perbaikan
+![Riwayat perbaikan](docs/screenshots/riwayat-perbaikan.png)
+
+### Pengguna
+![Pengguna](docs/screenshots/pengguna.png)
 
 ## Teknologi
 
