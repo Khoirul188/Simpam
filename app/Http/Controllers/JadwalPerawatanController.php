@@ -11,6 +11,7 @@ use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class JadwalPerawatanController extends Controller implements HasMiddleware
 {
@@ -181,6 +182,8 @@ class JadwalPerawatanController extends Controller implements HasMiddleware
             'mesin_id' => ['required', 'exists:mesins,id'],
             'teknisi_id' => ['required', 'exists:teknisis,id'],
             'tanggal_perawatan' => ['required', 'date'],
+            'waktu_mulai' => ['required', 'date_format:H:i'],
+            'waktu_selesai' => ['required', 'date_format:H:i', 'after:waktu_mulai'],
             'jenis_perawatan' => ['required', Rule::in(self::JENIS)],
             'deskripsi' => ['nullable', 'string'],
         ];
@@ -189,6 +192,27 @@ class JadwalPerawatanController extends Controller implements HasMiddleware
             $rules['status'] = ['required', Rule::in(array_keys(self::STATUS))];
         }
 
-        return $request->validate($rules);
+        $data = $request->validate($rules);
+
+        // Simpan dalam format H:i:s agar perbandingan jam konsisten.
+        $data['waktu_mulai'] .= ':00';
+        $data['waktu_selesai'] .= ':00';
+
+        // Mesin atau teknisi yang sama tidak boleh punya dua jadwal aktif yang jamnya tumpang tindih.
+        $bentrok = JadwalPerawatan::whereDate('tanggal_perawatan', $data['tanggal_perawatan'])
+            ->whereNotIn('status', ['selesai', 'dibatalkan'])
+            ->where(fn ($q) => $q->where('mesin_id', $data['mesin_id'])->orWhere('teknisi_id', $data['teknisi_id']))
+            ->where('waktu_mulai', '<', $data['waktu_selesai'])
+            ->where('waktu_selesai', '>', $data['waktu_mulai'])
+            ->when($request->route('jadwal'), fn ($q, $j) => $q->where('id', '!=', $j->id))
+            ->exists();
+
+        if ($bentrok) {
+            throw ValidationException::withMessages([
+                'waktu_mulai' => 'Bentrok dengan jadwal lain (mesin atau teknisi yang sama) pada jam tersebut.',
+            ]);
+        }
+
+        return $data;
     }
 }

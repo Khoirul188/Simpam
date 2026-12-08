@@ -47,13 +47,14 @@
             <table class="table table-hover align-middle mb-0">
                 <thead class="table-light">
                     <tr>
-                        <th>Tanggal</th><th>Mesin</th><th>Teknisi</th><th>Jenis</th><th>Status</th><th class="text-end">Aksi</th>
+                        <th>Tanggal</th><th>Waktu</th><th>Mesin</th><th>Teknisi</th><th>Jenis</th><th>Status</th><th class="text-end">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                 @forelse ($jadwals as $j)
                     <tr>
                         <td>{{ $j->tanggal_perawatan->format('d-m-Y') }}</td>
+                        <td>{{ $j->rentang_waktu }}</td>
                         <td>{{ $j->mesin->kode_mesin }} - {{ $j->mesin->nama_mesin }}</td>
                         <td>{{ $j->teknisi->nama_teknisi }}</td>
                         <td>{{ $j->jenis_perawatan }}</td>
@@ -67,7 +68,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="text-center text-muted py-4">Belum ada jadwal perawatan.</td></tr>
+                    <tr><td colspan="7" class="text-center text-muted py-4">Belum ada jadwal perawatan.</td></tr>
                 @endforelse
                 </tbody>
             </table>

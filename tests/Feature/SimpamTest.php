@@ -250,6 +250,48 @@ class SimpamTest extends TestCase
         $this->assertSame('dijadwalkan', $jadwal->fresh()->status);
     }
 
+    private function dataJadwal(Mesin $mesin, Teknisi $teknisi, string $mulai, string $selesai): array
+    {
+        return [
+            'mesin_id' => $mesin->id, 'teknisi_id' => $teknisi->id, 'tanggal_perawatan' => '2026-12-10',
+            'waktu_mulai' => $mulai, 'waktu_selesai' => $selesai, 'jenis_perawatan' => 'Pelumasan',
+        ];
+    }
+
+    public function test_waktu_selesai_harus_setelah_waktu_mulai(): void
+    {
+        $admin = $this->admin();
+        [, $profil] = $this->teknisi();
+
+        $this->actingAs($admin)->post(route('jadwal-perawatan.store'), $this->dataJadwal($this->mesin(), $profil, '10:00', '09:00'))
+            ->assertSessionHasErrors('waktu_selesai');
+        $this->assertDatabaseCount('jadwal_perawatans', 0);
+    }
+
+    public function test_jadwal_yang_jamnya_bentrok_ditolak(): void
+    {
+        $admin = $this->admin();
+        [, $profil] = $this->teknisi();
+        $mesin = $this->mesin();
+
+        $this->actingAs($admin)->post(route('jadwal-perawatan.store'), $this->dataJadwal($mesin, $profil, '09:00', '11:00'));
+        $this->actingAs($admin)->post(route('jadwal-perawatan.store'), $this->dataJadwal($mesin, $profil, '10:00', '12:00'))
+            ->assertSessionHasErrors('waktu_mulai');
+
+        $this->assertDatabaseCount('jadwal_perawatans', 1);
+    }
+
+    public function test_jadwal_yang_jamnya_berurutan_diterima(): void
+    {
+        $admin = $this->admin();
+        [, $profil] = $this->teknisi();
+        $mesin = $this->mesin();
+
+        $this->actingAs($admin)->post(route('jadwal-perawatan.store'), $this->dataJadwal($mesin, $profil, '09:00', '11:00'));
+        $this->actingAs($admin)->post(route('jadwal-perawatan.store'), $this->dataJadwal($mesin, $profil, '11:00', '12:00'));
+
+        $this->assertDatabaseCount('jadwal_perawatans', 2);
+    }
     // ---------- Penghapusan (RESTRICT) ----------
 
     public function test_mesin_yang_punya_jadwal_tidak_bisa_dihapus(): void

@@ -100,12 +100,15 @@ class DatabaseSeeder extends Seeder
             ['M002', 3, -15, 'Pemeriksaan rutin', 'dibatalkan'],
         ];
 
-        foreach ($dataJadwal as [$kode, $t, $hari, $jenis, $status]) {
+        foreach ($dataJadwal as $i => [$kode, $t, $hari, $jenis, $status]) {
+            $mulai = ['08:00', '10:00', '13:00', '15:00'][$i % 4];
             JadwalPerawatan::create([
                 'mesin_id' => $mesin[$kode]->id,
                 'teknisi_id' => $teknisi[$t]->id,
                 'user_id' => $admin->id,
                 'tanggal_perawatan' => now()->addDays($hari)->toDateString(),
+                'waktu_mulai' => $mulai . ':00',
+                'waktu_selesai' => \Carbon\Carbon::createFromFormat('H:i', $mulai)->addHours(2)->format('H:i:s'),
                 'jenis_perawatan' => $jenis,
                 'deskripsi' => $jenis . ' mesin ' . $kode,
                 'status' => $status,

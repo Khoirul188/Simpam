@@ -21,6 +21,7 @@
                 <x-badge :value="$jadwal->mesin->kondisi" />
             </dd>
             <dt class="col-sm-3">Tanggal</dt><dd class="col-sm-9">{{ $jadwal->tanggal_perawatan->format('d-m-Y') }}</dd>
+            <dt class="col-sm-3">Waktu</dt><dd class="col-sm-9">{{ $jadwal->rentang_waktu }}</dd>
             <dt class="col-sm-3">Teknisi</dt><dd class="col-sm-9">{{ $jadwal->teknisi->nama_teknisi }}</dd>
             <dt class="col-sm-3">Dibuat oleh</dt><dd class="col-sm-9">{{ $jadwal->pembuat->name }}</dd>
             <dt class="col-sm-3">Deskripsi</dt><dd class="col-sm-9">{{ $jadwal->deskripsi ?? '-' }}</dd>

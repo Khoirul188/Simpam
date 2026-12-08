@@ -198,7 +198,7 @@
                             <div class="dx-jicon"><i class="bi bi-gear"></i></div>
                             <div class="grow">
                                 <b>{{ $j->mesin->nama_mesin }}</b>
-                                <small>{{ $j->jenis_perawatan }} &middot; {{ $j->teknisi->nama_teknisi }}</small>
+                                <small>{{ $j->jenis_perawatan }} &middot; {{ $j->teknisi->nama_teknisi }} &middot; {{ $j->rentang_waktu }}</small>
                             </div>
                             <div class="end">
                                 <b>{{ $j->tanggal_perawatan->format('d-m-Y') }}</b>

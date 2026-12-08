@@ -8,12 +8,22 @@
             @csrf
             @if ($jadwal->exists) @method('PUT') @endif
 
-            <div class="row">
+           <div class="row">
                 <div class="col-md-6">
                     <x-select name="mesin_id" label="Mesin" :options="$mesins" :value="$jadwal->mesin_id" :required="true" placeholder="-- Pilih mesin --" />
                     <x-select name="teknisi_id" label="Teknisi penanggung jawab" :options="$teknisis" :value="$jadwal->teknisi_id" :required="true" placeholder="-- Pilih teknisi --" />
                     <x-field name="tanggal_perawatan" label="Tanggal perawatan" type="date"
                         :value="$jadwal->tanggal_perawatan?->format('Y-m-d')" :required="true" />
+                    <div class="row">
+                        <div class="col-6">
+                            <x-field name="waktu_mulai" label="Waktu mulai" type="time"
+                                :value="$jadwal->waktu_mulai ? substr($jadwal->waktu_mulai, 0, 5) : null" :required="true" />
+                        </div>
+                        <div class="col-6">
+                            <x-field name="waktu_selesai" label="Waktu selesai" type="time"
+                                :value="$jadwal->waktu_selesai ? substr($jadwal->waktu_selesai, 0, 5) : null" :required="true" />
+                        </div>
+                    </div>
                 </div>
                 <div class="col-md-6">
                     <x-select name="jenis_perawatan" label="Jenis perawatan" :options="$jenisList" :value="$jadwal->jenis_perawatan" :required="true" placeholder="-- Pilih jenis --" />
